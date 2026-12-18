@@ -372,4 +372,15 @@ export const hi: Record<string, string> = {
 		"लक्षण, पसंदीदा डॉक्टर, या कुछ और।",
 	"No payment needed to book.": "बुक करने के लिए कोई भुगतान नहीं।",
 	"Prefer to call?": "कॉल करना पसंद करेंगे?",
+
+	// --- Doctor profile pages ---
+	Qualifications: "योग्यताएँ",
+	"Areas of focus": "विशेषज्ञता के क्षेत्र",
+	"Consultation timings": "परामर्श का समय",
+	"View full profile": "पूरी प्रोफ़ाइल देखें",
+	"Read reviews on Google": "Google पर समीक्षाएँ पढ़ें",
+	"Dr. Rajesh Kumar Singh is a consultant physician at Devra Clinic with specialist training in internal medicine, critical care and diabetes. He looks after adults with everyday illnesses as well as long-term conditions such as diabetes and high blood pressure, with a focus on clear explanations and practical, affordable treatment plans. Patients see him for fevers and infections, routine health check-ups and the ongoing management of chronic disease.":
+		"डॉ. राजेश कुमार सिंह देवरा क्लिनिक में कंसल्टेंट फिजिशियन हैं, जिन्हें इंटरनल मेडिसिन, क्रिटिकल केयर और डायबिटीज़ में विशेष प्रशिक्षण प्राप्त है। वे रोज़मर्रा की बीमारियों के साथ-साथ डायबिटीज़ और हाई ब्लड प्रेशर जैसी दीर्घकालिक समस्याओं से जूझ रहे वयस्कों की देखभाल करते हैं, और स्पष्ट जानकारी तथा व्यावहारिक, किफ़ायती इलाज पर ज़ोर देते हैं। मरीज़ उनके पास बुखार और संक्रमण, नियमित स्वास्थ्य जाँच और पुरानी बीमारियों के निरंतर प्रबंधन के लिए आते हैं।",
+	"Dr. Rahul Kumar Singh leads physiotherapy and rehabilitation at Devra Clinic. He helps patients recover movement and relief from pain after injuries, surgery and long-standing orthopaedic or neurological problems, combining hands-on therapy with advanced equipment including Class 3B laser therapy. He works with everyone from sports injuries to post-operative recovery and age-related mobility, building a plan around each person's goals.":
+		"डॉ. राहुल कुमार सिंह देवरा क्लिनिक में फिजियोथेरेपी और रिहैबिलिटेशन का नेतृत्व करते हैं। वे चोट, सर्जरी और पुरानी हड्डी या तंत्रिका संबंधी समस्याओं के बाद मरीज़ों को चलने-फिरने की क्षमता वापस पाने और दर्द से राहत दिलाने में मदद करते हैं, और इसके लिए हाथों से की जाने वाली थेरेपी के साथ क्लास 3B लेज़र थेरेपी जैसे उन्नत उपकरणों का उपयोग करते हैं। वे खेल की चोटों से लेकर ऑपरेशन के बाद की रिकवरी और उम्र से जुड़ी गतिशीलता तक, हर मरीज़ के लक्ष्यों के अनुसार योजना बनाते हैं।",
 };

@@ -1,0 +1,177 @@
+---
+/**
+ * Per-doctor profile page at /doctors/<slug>. One static page is generated for
+ * every entry in the `doctors` data via getStaticPaths. The CTA deep-links into
+ * the booking modal with the doctor's main service pre-selected, and links out
+ * to their Google listing for reviews.
+ */
+import Layout from "../../layouts/Layout.astro";
+import TopBar from "../../components/sections/TopBar.astro";
+import Header from "../../components/sections/Header.astro";
+import PageHeader from "../../components/sections/PageHeader.astro";
+import CtaBand from "../../components/sections/CtaBand.astro";
+import Footer from "../../components/sections/Footer.astro";
+import BookingModal from "../../components/sections/BookingModal.astro";
+import Section from "../../components/ui/Section.astro";
+import Button from "../../components/ui/Button.astro";
+import Icon from "../../components/ui/Icon.astro";
+import WhatsAppIcon from "../../components/ui/WhatsAppIcon.astro";
+import MoreLink from "../../components/ui/MoreLink.astro";
+import { doctors, clinic, seo } from "../../data/site.ts";
+import type { Doctor } from "../../data/site.ts";
+
+export function getStaticPaths() {
+	return doctors.map((doctor) => ({
+		params: { slug: doctor.slug },
+		props: { doctor },
+	}));
+}
+
+interface Props {
+	doctor: Doctor;
+}
+
+const { doctor } = Astro.props;
+
+const profileSchema = {
+	"@context": "https://schema.org",
+	"@type": "Physician",
+	name: doctor.name,
+	medicalSpecialty: doctor.role,
+	worksFor: { "@id": `${seo.siteUrl}/#clinic`, name: clinic.name },
+	...(doctor.photo ? { image: `${seo.siteUrl}${doctor.photo}` } : {}),
+	...(doctor.profileHref ? { sameAs: [doctor.profileHref] } : {}),
+	availableService: doctor.specialties.map((s) => ({
+		"@type": "MedicalProcedure",
+		name: s,
+	})),
+};
+---
+
+<Layout
+	title={`${doctor.name} | ${doctor.role.split("·")[0].trim()} in Ranchi | Devra Clinic`}
+	description={doctor.about}
+>
+	<script type="application/ld+json" set:html={JSON.stringify(profileSchema)} />
+	<TopBar />
+	<Header />
+	<main>
+		<PageHeader crumb={doctor.name} title={doctor.name} subtitle={doctor.role} />
+
+		<Section>
+			<div class="grid gap-10 lg:grid-cols-3">
+				<!-- Content -->
+				<div class="lg:col-span-2">
+					<p class="text-lg leading-relaxed text-ink-muted">{doctor.about}</p>
+
+					<h2 class="mt-10 text-xl font-bold text-ink">Qualifications</h2>
+					<p class="mt-3 text-sm leading-relaxed text-ink-muted">
+						{doctor.qualification}
+					</p>
+
+					<h2 class="mt-10 text-xl font-bold text-ink">Areas of focus</h2>
+					<ul class="mt-5 grid gap-3 sm:grid-cols-2">
+						{
+							doctor.specialties.map((item) => (
+								<li class="flex items-start gap-2.5 text-sm text-ink">
+									<Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+									<span>{item}</span>
+								</li>
+							))
+						}
+					</ul>
+
+					<h2 class="mt-10 text-xl font-bold text-ink">Consultation timings</h2>
+					<div class="mt-4 space-y-2 text-sm">
+						{
+							doctor.timings.map((slot) => (
+								<p class="flex items-start gap-2 text-ink-muted">
+									<Icon name="clock" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+									<span>{slot}</span>
+								</p>
+							))
+						}
+						{
+							doctor.fee && (
+								<p class="flex items-start gap-2 text-ink-muted">
+									<Icon name="wallet" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+									<span>{doctor.fee}</span>
+								</p>
+							)
+						}
+					</div>
+
+					<div class="mt-10">
+						<MoreLink href="/doctors" label="Meet all our doctors" />
+					</div>
+				</div>
+
+				<!-- Booking card -->
+				<aside
+					class="h-max rounded-card border border-line bg-surface-alt p-6 shadow-card lg:sticky lg:top-24"
+				>
+					{
+						doctor.photo ? (
+							<img
+								src={doctor.photo}
+								alt={`${doctor.name}, ${doctor.role}`}
+								width="80"
+								height="80"
+								loading="lazy"
+								decoding="async"
+								class="h-20 w-20 rounded-pill object-cover"
+							/>
+						) : (
+							<span class="flex h-16 w-16 items-center justify-center rounded-pill bg-brand-tint text-brand">
+								<Icon name={doctor.icon} class="h-8 w-8" />
+							</span>
+						)
+					}
+					<h2 class="mt-4 text-lg font-bold text-ink">Book an appointment</h2>
+					<p class="mt-2 text-sm leading-relaxed text-ink-muted">
+						Share a few details and we'll confirm your appointment on WhatsApp.
+						No payment needed to book.
+					</p>
+					<div class="mt-5 grid gap-3">
+						<Button
+							href={clinic.whatsappHref}
+							size="lg"
+							class="w-full"
+							data-booking-trigger="true"
+							data-service={doctor.bookingService}
+						>
+							<WhatsAppIcon class="h-5 w-5" />
+							Book Appointment
+						</Button>
+						<Button
+							href={clinic.phoneHref}
+							variant="outline"
+							size="lg"
+							class="w-full"
+						>
+							<Icon name="phone" class="h-4 w-4" />
+							{clinic.phoneDisplay}
+						</Button>
+					</div>
+					{
+						doctor.profileHref && (
+							<a
+								href={doctor.profileHref}
+								target="_blank"
+								rel="noopener"
+								class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
+							>
+								<Icon name="star" class="h-4 w-4" />
+								Read reviews on Google
+							</a>
+						)
+					}
+				</aside>
+			</div>
+		</Section>
+
+		<CtaBand />
+	</main>
+	<Footer />
+	<BookingModal />
+</Layout>

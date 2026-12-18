@@ -293,12 +293,18 @@ export const bookingWindows: Record<
 
 export type Doctor = {
 	name: string;
+	/** URL slug for the doctor's profile page at /doctors/<slug>. */
+	slug: string;
 	role: string;
 	qualification: string;
+	/** Short bio shown on the profile page. */
+	about: string;
 	timings: string[];
 	fee?: string;
 	specialties: string[];
 	icon: "stethoscope" | "physio" | "vaccine";
+	/** Service name to pre-select when booking from this doctor's page. */
+	bookingService: string;
 	/** The doctor's own Google Business Profile / Maps listing. */
 	profileHref?: string;
 	/** Portrait photo path in /public (optional; falls back to an icon). */
@@ -312,15 +318,19 @@ export type Doctor = {
 export const doctors: Doctor[] = [
 	{
 		name: "Dr. Rajesh Kumar Singh",
+		slug: "dr-rajesh-kumar-singh",
 		role: "Physician · Diabetologist · Critical Care Specialist",
 		qualification:
 			"MBBS, MD (Medicine), FNB (Critical Care), IDCC (Infectious Diseases), CCECM (Diabetes)",
+		about:
+			"Dr. Rajesh Kumar Singh is a consultant physician at Devra Clinic with specialist training in internal medicine, critical care and diabetes. He looks after adults with everyday illnesses as well as long-term conditions such as diabetes and high blood pressure, with a focus on clear explanations and practical, affordable treatment plans. Patients see him for fevers and infections, routine health check-ups and the ongoing management of chronic disease.",
+		bookingService: "Physician Consultation",
 		timings: [
 			"Mon to Sat: 8:30 AM to 10:00 AM & 6:00 PM to 8:00 PM",
 			"Sunday: 9:00 AM to 11:00 AM",
 		],
 		fee: "₹900 consultation (valid for 10 days)",
-		profileHref: "https://share.google/IdwkUQkNH4uw36gnl",
+		profileHref: "https://share.google/yEtoMsaBFY0B03hMX",
 		photo: "/images/dr-rajesh.jpg",
 		specialties: [
 			"General Medicine",
@@ -334,12 +344,16 @@ export const doctors: Doctor[] = [
 	},
 	{
 		name: "Dr. Rahul Kumar Singh",
+		slug: "dr-rahul-kumar-singh",
 		role: "Consultant Physiotherapist & Rehabilitation Specialist",
 		qualification:
 			"BPT, CMT (Musculoskeletal), Fellowship in Orthopaedic Rehabilitation, MHA",
+		about:
+			"Dr. Rahul Kumar Singh leads physiotherapy and rehabilitation at Devra Clinic. He helps patients recover movement and relief from pain after injuries, surgery and long-standing orthopaedic or neurological problems, combining hands-on therapy with advanced equipment including Class 3B laser therapy. He works with everyone from sports injuries to post-operative recovery and age-related mobility, building a plan around each person's goals.",
+		bookingService: "Advanced Physiotherapy & Rehabilitation",
 		timings: ["Mon to Sat: 10:00 AM to 7:00 PM"],
 		fee: "₹500 per session (package facility available)",
-		profileHref: "https://maps.app.goo.gl/41MSxRNfxT33pXiGA",
+		profileHref: "https://maps.app.goo.gl/t9HxUjddmmU8NMscA",
 		photo: "/images/dr-rahul.jpg",
 		specialties: [
 			"Advanced Physiotherapy",

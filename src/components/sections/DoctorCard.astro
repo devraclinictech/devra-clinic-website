@@ -5,6 +5,7 @@
  * brand-tinted icon avatar stands in.
  */
 import Icon from "../ui/Icon.astro";
+import MoreLink from "../ui/MoreLink.astro";
 import type { Doctor } from "../../data/site.ts";
 
 interface Props {
@@ -80,9 +81,12 @@ const { doctor, index = 0 } = Astro.props;
 		</ul>
 	</div>
 
-	{
-		doctor.profileHref && (
-			<div class="mt-auto border-t border-line pt-4">
+	<div
+		class="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-4"
+	>
+		<MoreLink href={`/doctors/${doctor.slug}`} label="View full profile" />
+		{
+			doctor.profileHref && (
 				<a
 					href={doctor.profileHref}
 					target="_blank"
@@ -92,7 +96,7 @@ const { doctor, index = 0 } = Astro.props;
 					<Icon name="star" class="h-4 w-4" />
 					View on Google
 				</a>
-			</div>
-		)
-	}
+			)
+		}
+	</div>
 </article>
