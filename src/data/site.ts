@@ -323,7 +323,7 @@ export const doctors: Doctor[] = [
 		qualification:
 			"MBBS, MD (Medicine), FNB (Critical Care), IDCC (Infectious Diseases), CCECM (Diabetes)",
 		about:
-			"Dr. Rajesh Kumar Singh is a consultant physician at Devra Clinic with specialist training in internal medicine, critical care and diabetes. He looks after adults with everyday illnesses as well as long-term conditions such as diabetes and high blood pressure, with a focus on clear explanations and practical, affordable treatment plans. Patients see him for fevers and infections, routine health check-ups and the ongoing management of chronic disease.",
+			"With over 15 years of clinical experience, Dr. Rajesh Kumar Singh is a consultant physician at Devra Clinic with specialist training in internal medicine, critical care and diabetes. He looks after adults with everyday illnesses as well as long-term conditions such as diabetes and high blood pressure, with a focus on clear explanations and practical, affordable treatment plans. Patients see him for fevers and infections, routine health check-ups and the ongoing management of chronic disease.",
 		bookingService: "Physician Consultation",
 		timings: [
 			"Mon to Sat: 8:30 AM to 10:00 AM & 6:00 PM to 8:00 PM",
@@ -334,6 +334,9 @@ export const doctors: Doctor[] = [
 		photo: "/images/dr-rajesh.jpg",
 		specialties: [
 			"General Medicine",
+			"Critical Care & ICU Management",
+			"Emergency & Acute Care",
+			"Respiratory & Ventilator Support",
 			"Diabetes Management",
 			"Hypertension",
 			"Fever & Infectious Diseases",
